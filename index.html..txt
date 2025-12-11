@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientia et Sapientia | EESPP Chota</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --azul-oscuro: #003366; /* Azul institucional elegante */
+            --azul-claro: #007bff;  /* Azul vibrante para botones */
+            --blanco: #ffffff;
+            --gris-claro: #f4f7f6;
+            --texto: #333333;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--gris-claro);
+            color: var(--texto);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; padding: 0; }
+
+        /* --- ENCABEZADO (HEADER) --- */
+        header {
+            background-color: var(--blanco);
+            border-bottom: 4px solid var(--azul-oscuro);
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo-img {
+            height: 90px; /* Ajusta el tamaño de los logos */
+            width: auto;
+        }
+
+        .titulo-central {
+            text-align: center;
+        }
+
+        .titulo-central h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--azul-oscuro);
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .titulo-central h2 {
+            font-size: 1.2rem;
+            color: #555;
+            margin: 5px 0 0 0;
+            font-weight: 300;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-menu li {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-menu li:hover {
+            background-color: var(--azul-claro);
+        }
+
+        /* --- HERO BANNER --- */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.8)), url('https://source.unsplash.com/1600x900/?science,laboratory');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanco);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* 2 partes contenido, 1 parte barra lateral */
+            gap: 30px;
+        }
+
+        /* Sección Videos */
+        .section-title {
+            color: var(--azul-oscuro);
+            border-bottom: 2px solid var(--azul-claro);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: var(--blanco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-info h3 {
+            margin: 0 0 10px 0;
+            color: var(--azul-oscuro);
+            font-size: 1.1rem;
+        }
+
+        /* Barra Lateral (Noticias/Info) */
+        .sidebar-card {
+            background: var(--blanco);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        /* --- SECCIÓN COMENTARIOS --- */
+        .comments-section {
+            background: var(--blanco);
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+
+        .comment-form input, .comment-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
+        }
+
+        .btn-azul {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-azul:hover {
+            background-color: var(--azul-claro);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            .logo-img { height: 60px; margin: 10px; }
+            .main-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <img src="logo_eespp.jpg" alt="Escudo EESPP Chota" class="logo-img">
+            
+            <div class="titulo-central">
+                <h1>Scientia et Sapientia</h1>
+                <h2>E.E.S.P.P. "Nuestra Señora de Chota"</h2>
+            </div>
+
+            <img src="logo_primaria.jpg" alt="Programa Educación Primaria" class="logo-img">
+        </div>
+    </header>
+
+    <nav>
+        <ul class="nav-menu">
+            <li>Inicio</li>
+            <li>Videos Didácticos</li>
+            <li>Artículos Científicos</li>
+            <li>Investigación</li>
+            <li>Contacto</li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h2>Aprendizaje de las Ciencias</h2>
+        <p>"Programa de Estudio Educación Primaria"</p>
+    </section>
+
+    <div class="main-container">
+        
+        <div class="content-area">
+            <h2 class="section-title">Últimos Videos Educativos</h2>
+            <div class="video-grid">
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <span>▶ Video Pendiente de Subir</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Experimentos de Ciencias Naturales</h3>
+                        <p>Metodología indagatoria para niños de primaria.</p>
+                        <button class="btn-azul">Ver Video</button>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <span>▶ Video Pendiente de Subir</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>El Ciclo del Agua</h3>
+                        <p>Explicación didáctica y maqueta demostrativa.</p>
+                        <button class="btn-azul">Ver Video</button>
+                    </div>
+                </div>
+
+                 <div class="video-card">
+                    <div class="video-thumbnail">
+                        <span>▶ Video Pendiente de Subir</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Feria de Ciencias 2025</h3>
+                        <p>Resumen de los proyectos presentados.</p>
+                        <button class="btn-azul">Ver Video</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="comments-section">
+                <h2 class="section-title">Comentarios e Interacción</h2>
+                <div id="lista-comentarios">
+                    <p style="color: #666; font-style: italic;">Sé el primero en comentar.</p>
+                </div>
+                
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                
+                <h3>Dejar un comentario</h3>
+                <form class="comment-form" onsubmit="agregarComentario(event)">
+                    <input type="text" id="nombre" placeholder="Tu nombre" required>
+                    <textarea id="mensaje" rows="4" placeholder="Escribe tu aporte o pregunta aquí..." required></textarea>
+                    <button type="submit" class="btn-azul">Publicar Comentario</button>
+                </form>
+            </div>
+        </div>
+
+        <aside>
+            <div class="sidebar-card">
+                <h3>Sobre Nosotros</h3>
+                <p>Espacio dedicado a la difusión científica y pedagógica de la especialidad de Educación Primaria de la EESPP "Nuestra Señora de Chota".</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Noticias Recientes</h3>
+                <ul style="list-style: disc; padding-left: 20px;">
+                    <li>Inicio del semestre académico 2025-I.</li>
+                    <li>Convocatoria para proyectos de investigación.</li>
+                    <li>Capacitación en TICs para docentes.</li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Scientia et Sapientia - EESPP "Nuestra Señora de Chota"</p>
+        <p>Promoviendo la ciencia y la cultura en Chota.</p>
+    </footer>
+
+    <script>
+        function agregarComentario(event) {
+            event.preventDefault(); // Evita que la página se recargue
+            
+            const nombre = document.getElementById('nombre').value;
+            const mensaje = document.getElementById('mensaje').value;
+            const fecha = new Date().toLocaleDateString();
+
+            const comentarioHTML = `
+                <div style="background: #f9f9f9; padding: 10px; border-left: 4px solid #003366; margin-bottom: 10px;">
+                    <strong>${nombre}</strong> <span style="font-size: 0.8em; color: #777;">(${fecha})</span>
+                    <p style="margin: 5px 0;">${mensaje}</p>
+                </div>
+            `;
+
+            const lista = document.getElementById('lista-comentarios');
+            
+            // Si es el primer comentario, quitamos el texto de "Sé el primero..."
+            if(lista.innerText.includes("Sé el primero")) {
+                lista.innerHTML = comentarioHTML;
+            } else {
+                lista.innerHTML += comentarioHTML;
+            }
+
+            // Limpiar formulario
+            document.getElementById('nombre').value = '';
+            document.getElementById('mensaje').value = '';
+            
+            alert("¡Gracias por tu comentario!");
+        }
+    </script>
+</body>
+</html>
